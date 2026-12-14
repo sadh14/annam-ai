@@ -1,7 +1,7 @@
 # 🌾 Annam AI
 
 ### Intelligent Food Production. Less Waste. More Impact.
-
+🔗 Live demo: https://annam-ai-sadh-app.streamlit.app/
 Annam AI is an AI-powered food production intelligence platform designed to help kitchens predict food demand, optimize preparation quantities, and reduce food waste.
 
 ## 🎯 Problem
