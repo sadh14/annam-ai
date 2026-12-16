@@ -3,6 +3,10 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.ml.model import predict_meals
+from app.ml.sample_data import DATA_SOURCE_LABEL
+from app.schemas import PredictRequest, PredictResponse
+
 app = FastAPI(
     title="Annam AI API",
     description="Meal demand forecasting and waste tracking for South Indian kitchens.",
@@ -32,3 +36,13 @@ def root():
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.post("/predict", response_model=PredictResponse)
+def predict(request: PredictRequest):
+    result = predict_meals(
+        attendance=request.attendance,
+        previous_consumption=request.previous_consumption,
+        event=request.event,
+    )
+    return {**result, "data_source": DATA_SOURCE_LABEL}
