@@ -13,3 +13,14 @@ class PredictResponse(BaseModel):
     recommended_quantity: int
     clamped: bool
     data_source: str
+
+
+class BatchPlanRequest(BaseModel):
+    recommended_quantity: int = Field(gt=0, le=20000, description="Total meals to prepare")
+
+
+class BatchPlanResponse(BaseModel):
+    total: int
+    initial_batch: int
+    reserve_batch: int
+    rapid_batch: int

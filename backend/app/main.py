@@ -5,7 +5,13 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.ml.model import predict_meals
 from app.ml.sample_data import DATA_SOURCE_LABEL
-from app.schemas import PredictRequest, PredictResponse
+from app.planning import build_batch_plan
+from app.schemas import (
+    BatchPlanRequest,
+    BatchPlanResponse,
+    PredictRequest,
+    PredictResponse,
+)
 
 app = FastAPI(
     title="Annam AI API",
@@ -46,3 +52,8 @@ def predict(request: PredictRequest):
         event=request.event,
     )
     return {**result, "data_source": DATA_SOURCE_LABEL}
+
+
+@app.post("/batch-plan", response_model=BatchPlanResponse)
+def batch_plan(request: BatchPlanRequest):
+    return build_batch_plan(request.recommended_quantity)
